@@ -17,7 +17,7 @@ export default function Verify() {
   return (
     <div>
       <h1>互证屏</h1>
-      <p className="lead">会话册投影与收条实测对照。投影写什么，实测按在线/在途/收条当场算。</p>
+      <p className="lead">会话册投影与收条实测对照。投影写什么，实测按在线/在途/收条当场算；在途只计已武装、真正能冲的笔，挂起未武装停在待武装侧不抬头。</p>
       <div className="row">
         <label>端ID<input type="number" value={did} onChange={(e) => setDid(+e.target.value || 1)} /></label>
         <label>种类<input value={kind} onChange={(e) => setKind(e.target.value)} /></label>
@@ -28,7 +28,8 @@ export default function Verify() {
       {data && (
         <div className="kpi">
           <div className="cell"><div className="n">{data.在线}</div><div className="l">在线</div></div>
-          <div className="cell"><div className="n">{data.在途}</div><div className="l">在途</div></div>
+          <div className="cell"><div className="n">{data.在途}</div><div className="l">在途(已武装)</div></div>
+          <div className="cell"><div className="n">{data.待武装 ?? 0}</div><div className="l">待武装</div></div>
           <div className="cell"><div className="n">{data.收条数}</div><div className="l">收条数</div></div>
           <div className="cell"><div className="n" style={{ fontSize: 16 }}>{data.实测}</div><div className="l">实测串</div></div>
         </div>

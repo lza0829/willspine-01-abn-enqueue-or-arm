@@ -28,6 +28,10 @@ class FlushIn(BaseModel):
     投递ID: int
 
 
+class ArmIn(BaseModel):
+    投递ID: int
+
+
 class VoidIn(BaseModel):
     投递ID: int
     原因: str = "作废"
@@ -42,6 +46,7 @@ class PolicyIn(BaseModel):
     TTL秒: int | None = None
     自动投递: str | None = None
     重连作废: str | None = None
+    异常义务: str | None = None
     冻结: str | None = None
 
 
@@ -106,6 +111,11 @@ def flush(body: FlushIn):
     return S.flush_delivery(body.投递ID)
 
 
+@router.post("/投递廊/武装")
+def arm(body: ArmIn):
+    return S.arm_delivery(body.投递ID)
+
+
 @router.post("/投递廊/废")
 def void_d(body: VoidIn):
     return S.void_delivery(body.投递ID, body.原因)
@@ -132,6 +142,7 @@ def policy_set(body: PolicyIn):
         ttl_sec=body.TTL秒,
         auto_fire=body.自动投递,
         void_on_reconnect=body.重连作废,
+        abn_obligation=body.异常义务,
         freeze=body.冻结,
     )
 

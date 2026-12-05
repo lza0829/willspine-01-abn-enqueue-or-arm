@@ -32,6 +32,7 @@ export default function Sessions() {
           <div className="cell"><div className="n">{ov.在线会话}</div><div className="l">在线会话</div></div>
           <div className="cell"><div className="n">{ov.附着遗言}</div><div className="l">附着遗言</div></div>
           <div className="cell"><div className="n">{ov.待投条数}</div><div className="l">待投条数</div></div>
+          <div className="cell"><div className="n">{ov.待武装条数 ?? 0}</div><div className="l">待武装条数</div></div>
           <div className="cell"><div className="n">{ov.端?.name || "-"}</div><div className="l">当前端</div></div>
         </div>
       )}

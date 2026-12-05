@@ -13,6 +13,7 @@ export function formatResult(data) {
   if (data.结果 != null) lines.push(`结果：${data.结果}`);
   if (data.说明 != null) lines.push(`说明：${data.说明}`);
   if (data.原因 != null) lines.push(`原因：${data.原因}`);
+  if (data.异常义务 != null) lines.push(`异常义务：${data.异常义务}`);
 
   if (data.旧会话 != null) lines.push(`旧会话：${data.旧会话}`);
   if (data.新会话 && typeof data.新会话 === "object") {
@@ -29,7 +30,8 @@ export function formatResult(data) {
     else {
       lines.push("待投处置：");
       data.待投处置.forEach((a) => {
-        lines.push(`  投递${a.投递ID} → ${a.动作}`);
+        const arm = a.武装 != null ? ` · 武装${a.武装}` : "";
+        lines.push(`  投递${a.投递ID} → ${a.动作}${arm}`);
       });
     }
     skip.add("待投处置");
@@ -42,7 +44,11 @@ export function formatResult(data) {
   }
   if (data.投递 && typeof data.投递 === "object") {
     const d = data.投递;
-    lines.push(`投递：${d.id} · ${d.state} · ${d.topic || ""}`);
+    lines.push(
+      `投递：${d.id} · ${d.state} · ${d.topic || ""}` +
+        (d.armed != null ? ` · 武装${d.armed}` : "") +
+        (d.冲投资格 ? ` · ${d.冲投资格}` : "")
+    );
     skip.add("投递");
   }
   if (data.收条 && typeof data.收条 === "object") {
@@ -61,7 +67,7 @@ export function formatResult(data) {
     lines.push(`投影 ${data.id} · ${data.kind} · ${data.projection}`);
   } else if (data.id != null && data.ttl_sec != null) {
     lines.push(
-      `规钉已存 · TTL ${data.ttl_sec}秒 · 自动投递 ${data.auto_fire} · 重连作废 ${data.void_on_reconnect} · 冻结 ${data.freeze}`
+      `规钉已存 · TTL ${data.ttl_sec}秒 · 自动投递 ${data.auto_fire} · 重连作废 ${data.void_on_reconnect} · 异常义务 ${data.abn_obligation} · 冻结 ${data.freeze}`
     );
   }
 

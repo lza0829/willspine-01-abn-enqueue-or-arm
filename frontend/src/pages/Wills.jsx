@@ -16,12 +16,13 @@ export default function Wills() {
       </div>
       <div className="panel">
         <table>
-          <thead><tr><th>ID</th><th>会话</th><th>主题</th><th>载荷</th><th>QoS</th><th>状态</th><th>时间</th></tr></thead>
+          <thead><tr><th>ID</th><th>会话</th><th>主题</th><th>载荷</th><th>QoS</th><th>状态</th><th>投递状态</th><th>冲投资格</th><th>时间</th></tr></thead>
           <tbody>
             {list.map((w) => (
               <tr key={w.id}>
                 <td>{w.id}</td><td>{w.session_id}</td><td>{w.topic}</td>
-                <td>{w.payload}</td><td>{w.qos}</td><td>{w.state}</td><td>{w.at}</td>
+                <td>{w.payload}</td><td>{w.qos}</td><td>{w.state}</td>
+                <td>{w.投递状态 || "-"}</td><td>{w.冲投资格}</td><td>{w.at}</td>
               </tr>
             ))}
           </tbody>

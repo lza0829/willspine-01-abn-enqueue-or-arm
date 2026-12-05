@@ -20,6 +20,7 @@ export const api = {
   offline: (body) => req("/离线槌", { method: "POST", body: JSON.stringify(body) }),
   deliveries: (id) => req(id == null ? "/投递廊" : "/投递廊?端ID=" + id),
   flush: (body) => req("/投递廊/冲", { method: "POST", body: JSON.stringify(body) }),
+  arm: (body) => req("/投递廊/武装", { method: "POST", body: JSON.stringify(body) }),
   voidD: (body) => req("/投递廊/废", { method: "POST", body: JSON.stringify(body) }),
   receipts: (id) => req(id == null ? "/收条栏" : "/收条栏?端ID=" + id),
   reconnect: (body) => req("/重连口", { method: "POST", body: JSON.stringify(body) }),

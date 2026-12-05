@@ -5,6 +5,7 @@ import Attach from "./pages/Attach";
 import Wills from "./pages/Wills";
 import Offline from "./pages/Offline";
 import Deliveries from "./pages/Deliveries";
+import Arm from "./pages/Arm";
 import Receipts from "./pages/Receipts";
 import Reconnect from "./pages/Reconnect";
 import Half from "./pages/Half";
@@ -19,6 +20,7 @@ const links = [
   ["/wills", "遗言格"],
   ["/offline", "离线槌"],
   ["/deliveries", "投递廊"],
+  ["/arm", "武装页"],
   ["/receipts", "收条栏"],
   ["/reconnect", "重连口"],
   ["/half", "半投途"],
@@ -53,6 +55,7 @@ export default function App() {
           <Route path="/wills" element={<Wills />} />
           <Route path="/offline" element={<Offline />} />
           <Route path="/deliveries" element={<Deliveries />} />
+          <Route path="/arm" element={<Arm />} />
           <Route path="/receipts" element={<Receipts />} />
           <Route path="/reconnect" element={<Reconnect />} />
           <Route path="/half" element={<Half />} />

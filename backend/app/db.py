@@ -63,6 +63,7 @@ def init_schema(conn: sqlite3.Connection) -> None:
           topic TEXT NOT NULL,
           payload TEXT NOT NULL,
           state TEXT NOT NULL DEFAULT '待投',
+          armed TEXT NOT NULL DEFAULT '是',
           reason TEXT NOT NULL DEFAULT '',
           at TEXT NOT NULL
         );
@@ -78,6 +79,7 @@ def init_schema(conn: sqlite3.Connection) -> None:
           ttl_sec INTEGER NOT NULL,
           auto_fire TEXT NOT NULL DEFAULT '是',
           void_on_reconnect TEXT NOT NULL DEFAULT '否',
+          abn_obligation TEXT NOT NULL DEFAULT '立刻欠义务',
           freeze TEXT NOT NULL DEFAULT '否'
         );
         CREATE TABLE IF NOT EXISTS inflight (
@@ -105,3 +107,16 @@ def init_schema(conn: sqlite3.Connection) -> None:
         );
         """
     )
+    migrate(conn)
+
+
+def migrate(conn: sqlite3.Connection) -> None:
+    """给早于异常义务轴的库补列。异常义务只许两档，缺省立刻欠义务。"""
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(deliveries)").fetchall()}
+    if "armed" not in cols:
+        conn.execute("ALTER TABLE deliveries ADD COLUMN armed TEXT NOT NULL DEFAULT '是'")
+    pcols = {r["name"] for r in conn.execute("PRAGMA table_info(policy)").fetchall()}
+    if "abn_obligation" not in pcols:
+        conn.execute(
+            "ALTER TABLE policy ADD COLUMN abn_obligation TEXT NOT NULL DEFAULT '立刻欠义务'"
+        )
